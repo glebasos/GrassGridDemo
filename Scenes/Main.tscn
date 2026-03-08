@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://gxrih42j017l"]
+
+[ext_resource type="Terrain3DMaterial" uid="uid://ctgx6xl7ir7xo" path="res://Terrain3D/new_terrain_3d_material.tres" id="1_idj7w"]
+[ext_resource type="Terrain3DAssets" uid="uid://co0jdqa6qxxnt" path="res://Terrain3D/new_terrain_3d_assets.tres" id="2_kln2b"]
+[ext_resource type="PackedScene" uid="uid://bb2lp50sjndus" path="res://demo/components/Environment.tscn" id="3_kln2b"]
+[ext_resource type="PackedScene" uid="uid://domhm87hbhbg1" path="res://demo/components/Player.tscn" id="4_pbw6q"]
+[ext_resource type="PackedScene" uid="uid://d2jihfohphuue" path="res://demo/components/UI.tscn" id="5_v1gob"]
+[ext_resource type="Script" uid="uid://dqisb1fiqh1ml" path="res://addons/grass_grid_editor/GrassGridManager.cs" id="6_jw32o"]
+[ext_resource type="Script" uid="uid://dj5rkmql0d6x6" path="res://addons/grass_grid_editor/GrassGrid.cs" id="7_50glp"]
+
+[node name="Main" type="Node" unique_id=1901260721]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1230643460]
+data_directory = "res://Terrain3D"
+material = ExtResource("1_idj7w")
+assets = ExtResource("2_kln2b")
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Environment" parent="." unique_id=247106613 instance=ExtResource("3_kln2b")]
+
+[node name="Player" parent="." unique_id=2001061344 instance=ExtResource("4_pbw6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 27.49057, 0)
+visible = false
+
+[node name="UI" parent="." unique_id=93360747 instance=ExtResource("5_v1gob")]
+
+[node name="GrassGridManager" type="Node3D" parent="." unique_id=582489812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45, 0)
+script = ExtResource("6_jw32o")
+TerrainPath = NodePath("../Terrain3D")
+PlayerPath = NodePath("../Player")
+UseImpostor = false
+metadata/_custom_type_script = "uid://dqisb1fiqh1ml"
+
+[node name="GrassGrid_0_0" type="Node3D" parent="GrassGridManager" unique_id=1618051792]
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_1_0" type="Node3D" parent="GrassGridManager" unique_id=603492136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 0)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_1_1" type="Node3D" parent="GrassGridManager" unique_id=935095573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 75)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_0_1" type="Node3D" parent="GrassGridManager" unique_id=1389208791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 75)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_-1_0" type="Node3D" parent="GrassGridManager" unique_id=1325920255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, 0)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_-1_1" type="Node3D" parent="GrassGridManager" unique_id=2055635871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, 75)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_-1_2" type="Node3D" parent="GrassGridManager" unique_id=573769262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, 150)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_0_2" type="Node3D" parent="GrassGridManager" unique_id=2133742952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 150)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_1_2" type="Node3D" parent="GrassGridManager" unique_id=578866210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 150)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_2_2" type="Node3D" parent="GrassGridManager" unique_id=131107242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 150)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_2_1" type="Node3D" parent="GrassGridManager" unique_id=427508925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 75)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_2_0" type="Node3D" parent="GrassGridManager" unique_id=1364673312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_2_-1" type="Node3D" parent="GrassGridManager" unique_id=1203547134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, -75)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_1_-1" type="Node3D" parent="GrassGridManager" unique_id=1197228742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, -75)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_0_-1" type="Node3D" parent="GrassGridManager" unique_id=1203396605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -75)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
+
+[node name="GrassGrid_-1_-1" type="Node3D" parent="GrassGridManager" unique_id=1251261927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, -75)
+script = ExtResource("7_50glp")
+TerrainPath = NodePath("../../Terrain3D")
+PlayerPath = NodePath("../../Player")
+UseImpostor = false
